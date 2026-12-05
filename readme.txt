@@ -1,8 +1,8 @@
 === HDWebmobile Mix & Match Bundles ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, bundles, mix and match, build a box, product bundle
-Requires at least: 6.9
+Tags: mix and match, product bundles, build a box, custom bundle, bundle discount
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.2.0
@@ -10,7 +10,7 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Let customers build their own box: pick a fixed number of items from a category or curated list on a single WooCommerce product.
+Let shoppers build custom product boxes with exact-quantity rules, category or hand-picked items, a fixed box price or % discount, and Block support.
 
 == Description ==
 
@@ -27,25 +27,39 @@ HDWebmobile Mix & Match Bundles turns any WooCommerce simple product into a "bui
 * All your bundles at a glance under WooCommerce > HDWebmobile, with a warning for any bundle that can't be built
 * HPOS (custom order tables) compatible
 
-= Limitations (please read before installing) =
+= Need more? =
+Everything above is free and stays free. For stores that need a pick range ("choose 4 to 8 items"), quantity discounts, variable products, gift messages or restocking on refunds, there is a separate paid add-on, [Mix & Match Bundles Pro](https://hdwebmobile.com/plugins/hdwebmobile-mix-match-bundles-pro/).
+
+= Scope & Limitations =
 * The bundle itself must be a simple product (its components can be any purchasable products)
 * Component stock is only deducted for items that track stock quantity, and is not restocked automatically when you refund a bundle without cancelling the order
 * Selection is exactly-N only; there is no min/max range picking in this version
-
-= Need more? =
-Everything above is free and stays free. For stores that need a pick range ("choose 4 to 8 items"), quantity discounts, variable products, gift messages or restocking on refunds, there is a separate paid add-on, [Mix & Match Bundles Pro](https://hdwebmobile.com/plugins/hdwebmobile-mix-match-bundles-pro/).
 
 = Enjoying this plugin? =
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-mix-match-bundles/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-mix-match-bundles/) first so it can be fixed.
 
 = Need help with your store? =
-This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum. To find out quickly when an update breaks your checkout, there is also [Store Guardian](https://hdwebmobile.com/plugins/hdwebmobile-store-guardian/), a paid plugin that places a test order every hour.
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum.
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-mix-match-bundles` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Edit a simple product, open the "Mix & Match" tab, enable the bundle, and configure the pick quantity, pricing, and component source.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+Yes. The picked bundle contents show in the Cart and Checkout blocks as well as the classic cart and checkout, and on the order and emails.
+
+= Will it work with my theme? =
+The bundle picker is added through WooCommerce's standard product-page hooks, so it works with classic themes and with block themes that use WooCommerce's product templates. If your theme or page builder replaces the product page with its own layout, it may not appear. Ask in the support forum and include your theme name.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
@@ -96,7 +110,6 @@ The picker form also fires a `hdmmb:change` DOM event with the current selection
 * Better: the + button stops once the required number of items is picked, so customers can't pick more than the bundle allows.
 * The bundle overview (WooCommerce > HDWebmobile > Mix & Match Bundles) mentions the separate Pro add-on.
 * No change to how existing bundles work.
-
 
 = 1.1.1 =
 * The WooCommerce > HDWebmobile Overview page now has a short introduction to Store Guardian, a separate paid plugin that test-buys from your checkout every hour. It is hidden once Store Guardian is active. No changes to this plugin's own features.
