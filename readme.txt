@@ -5,7 +5,7 @@ Tags: mix and match, product bundles, build a box, custom bundle, bundle discoun
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -104,6 +104,10 @@ Filters and actions for extending the plugin:
 The picker form also fires a `hdmmb:change` DOM event with the current selection and total whenever it changes.
 
 == Changelog ==
+
+= 1.2.1 =
+* Declares compatibility with the WooCommerce Cart and Checkout blocks.
+* The WooCommerce > HDWebmobile page is now a card grid with one card per plugin; each card opens its own view, and the page's styles and scripts load only on that page.
 
 = 1.2.0 =
 * New: filters and actions for developers (see "For developers"), so the picking rules, eligible items and bundle price can be extended.
